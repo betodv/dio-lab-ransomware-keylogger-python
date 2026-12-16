@@ -14,7 +14,7 @@ Os testes são realizados com arquivos fictícios e sem importância, exclusivam
 - Conhecer o processo de criptografia e descriptografia de arquivos.
 - Entender o funcionamento de um Keylogger.
 - Conhecer bibliotecas Python utilizadas nesses experimentos.
-- Identificar riscos relacionados à captura de informações.
+- Identificar riscos relacionados à captura e ao envio de informações.
 - Estudar medidas de prevenção e defesa.
 
 ## Ambiente utilizado
@@ -349,6 +349,75 @@ Quando esse recurso é combinado com a captura global de teclas, pode dificultar
 
 Por esse motivo, a execução oculta de um Keylogger não será utilizada como procedimento prático neste projeto. O estudo será direcionado à compreensão do conceito, à identificação de comportamentos suspeitos e à criação de demonstrações transparentes e autorizadas.
 
+## Aula 6 — Enviando dados capturados remotamente ao atacante
+
+Nesta aula, foi apresentado o conceito de envio remoto de informações coletadas por um Keylogger.
+
+A proposta do conteúdo é demonstrar como os registros capturados podem ser enviados para um endereço de e-mail, permitindo que outra pessoa receba os dados remotamente.
+
+### Conceito de exfiltração de dados
+
+A exfiltração de dados consiste na transferência de informações de um dispositivo para outro local, geralmente por meio de uma conexão de rede.
+
+Em um cenário malicioso, um Keylogger pode combinar a captura de teclas com o envio remoto dos registros, aumentando os riscos para a privacidade e a segurança da vítima.
+
+## Aula 7 — Exportando dados em ambiente controlado
+
+Nesta aula, foi apresentado um exemplo de integração entre Python e serviços de e-mail para demonstrar o envio de informações.
+
+Foi criado o arquivo:
+
+```text
+keylogger_email.py
+```
+
+A proposta apresentada utiliza recursos de comunicação SMTP e agendamento de tarefas para organizar o envio periódico de mensagens.
+
+### Bibliotecas e recursos apresentados
+
+- `pynput.keyboard`: biblioteca utilizada nas aulas anteriores para trabalhar com eventos do teclado.
+- `smtplib`: módulo da biblioteca padrão do Python utilizado para comunicação com servidores SMTP.
+- `email.mime.text.MIMEText`: permite criar o conteúdo textual de uma mensagem de e-mail.
+- `threading.Timer`: permite agendar a execução de uma função após determinado intervalo.
+- `log`: variável utilizada no exemplo para armazenar temporariamente os registros.
+
+### Funcionamento conceitual
+
+O exemplo apresentado no curso combina as seguintes etapas:
+
+1. Armazenamento temporário de informações em uma variável.
+2. Preparação de uma mensagem de e-mail.
+3. Configuração de um servidor SMTP.
+4. Autenticação no serviço de e-mail.
+5. Envio da mensagem.
+6. Agendamento de novos envios periódicos.
+
+O intervalo de envio apresentado na aula é de 60 segundos.
+
+### Instalação e observação técnica
+
+A aula apresenta o comando:
+
+```bash
+pip install secure-smtplib
+```
+
+Entretanto, o módulo `smtplib` já faz parte da biblioteca padrão do Python. Em uma instalação normal do Python, não é necessário instalar um pacote externo para importar esse módulo.
+
+### Cuidados com credenciais
+
+O exemplo didático apresenta campos de configuração para endereço de origem, destinatário e senha.
+
+Credenciais reais não devem ser inseridas diretamente em arquivos publicados no GitHub. Senhas, tokens e outros dados de autenticação devem permanecer protegidos e fora do controle de versão.
+
+Também é importante lembrar que o envio automático de registros de um Keylogger pode transmitir informações privadas, como senhas e mensagens. Por isso, este projeto não implementa o envio clandestino de dados capturados.
+
+### Alternativa segura para demonstração
+
+Para estudar o funcionamento do envio de e-mails, é possível utilizar uma mensagem fictícia escrita manualmente pelo próprio participante e enviá-la para uma conta de teste autorizada.
+
+Assim, é possível compreender SMTP, autenticação, estrutura de mensagens e agendamento sem capturar ou transmitir informações digitadas em outros aplicativos.
+
 ---
 
 # 3. Medidas de prevenção e defesa
@@ -365,6 +434,8 @@ Algumas medidas importantes para reduzir os riscos relacionados a Ransomware e K
 - Monitorar programas desconhecidos e comportamentos suspeitos.
 - Evitar instalar bibliotecas e programas de fontes não confiáveis.
 - Verificar processos em execução e programas que iniciam automaticamente com o Windows.
+- Não armazenar senhas ou tokens diretamente em códigos publicados.
+- Observar conexões de rede e envios de dados inesperados.
 
 # 4. Conclusão
 
@@ -372,7 +443,7 @@ O projeto apresenta atividades práticas para compreender o funcionamento de dua
 
 Na primeira etapa, foi possível estudar a criptografia e a recuperação de arquivos utilizando Python e a biblioteca Cryptography.
 
-Na segunda etapa, foi iniciada a exploração dos conceitos de Keylogger e da biblioteca Pynput, observando como eventos de teclado podem ser identificados, como a execução de scripts Python pode ocorrer sem uma janela de console e quais riscos estão associados ao registro de informações digitadas.
+Na segunda etapa, foi iniciada a exploração dos conceitos de Keylogger e da biblioteca Pynput, observando como eventos de teclado podem ser identificados, como a execução de scripts Python pode ocorrer sem uma janela de console e quais riscos estão associados à captura e ao envio remoto de informações.
 
 O projeto tem finalidade exclusivamente educacional e busca ampliar o conhecimento sobre segurança da informação, funcionamento de ameaças digitais e medidas de prevenção.
 
@@ -383,3 +454,6 @@ O projeto tem finalidade exclusivamente educacional e busca ampliar o conhecimen
 - [Documentação da biblioteca Cryptography](https://cryptography.io/en/latest/)
 - [Documentação do Fernet](https://cryptography.io/en/latest/fernet/)
 - [Documentação da biblioteca Pynput](https://pynput.readthedocs.io/en/latest/)
+- [Documentação do módulo smtplib](https://docs.python.org/3/library/smtplib.html)
+- [Documentação do módulo email](https://docs.python.org/3/library/email.html)
+- [Documentação do módulo threading](https://docs.python.org/3/library/threading.html)
