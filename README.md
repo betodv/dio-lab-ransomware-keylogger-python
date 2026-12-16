@@ -15,7 +15,7 @@ As atividades têm finalidade exclusivamente educacional e são realizadas utili
 
 - Compreender o funcionamento de um ransomware.
 - Conhecer a biblioteca de criptografia Fernet do Python.
-- Criar scripts para simular a criptografia de arquivos.
+- Criar scripts para simular a criptografia e descriptografia de arquivos.
 - Entender como funciona a captura de teclas por um keylogger.
 - Identificar riscos e medidas de prevenção contra malwares.
 - Documentar os experimentos e conhecimentos adquiridos durante as aulas.
@@ -24,10 +24,10 @@ As atividades têm finalidade exclusivamente educacional e são realizadas utili
 
 | Recurso | Descrição |
 |---|---|
+| Sistema operacional | Windows 11 |
 | Linguagem | Python |
 | Biblioteca | Cryptography |
 | Ferramenta | Editor de código Python |
-| Sistema operacional | A documentar |
 
 ---
 
@@ -149,19 +149,11 @@ Após desenvolver as funções do ransomware, foi realizada a execução do scri
 
 ### Comando utilizado
 
-Na aula, o comando apresentado foi:
-
-```powershell
-python .\ransoware.py
-```
-
-Após a correção do nome do arquivo para `ransomware.py`, o comando correspondente fica:
-
 ```powershell
 python .\ransomware.py
 ```
 
-### Resultado da execução
+### Funcionamento
 
 Durante a execução, o script realiza as seguintes operações:
 
@@ -180,34 +172,103 @@ Durante a execução, o script realiza as seguintes operações:
 | `dados_confidenciais.txt` | Arquivo de teste cujo conteúdo foi criptografado. |
 | `LEIA ISSO.txt` | Mensagem simulada de resgate. |
 
-### Estrutura do projeto após a execução
-
-```text
-Malware/
-│
-├── test_files/
-│   ├── senhas.txt
-│   └── dados_confidenciais.txt
-│
-├── ransomware.py
-├── chave.key
-└── LEIA ISSO.txt
-```
-
 ### Entendendo o resultado
 
 O exercício demonstra como um ransomware pode tornar arquivos inacessíveis por meio da criptografia e apresentar uma mensagem exigindo pagamento para supostamente recuperar os dados.
 
-A chave `chave.key` é essencial para a recuperação dos arquivos neste experimento. Sua perda impede a descriptografia com o procedimento apresentado até aqui.
+A chave `chave.key` é essencial para a recuperação dos arquivos neste experimento.
 
-**Observação:** nesta etapa, foi apresentada a execução da criptografia. A função de descriptografia ainda será documentada quando for desenvolvida na sequência das aulas.
+## Aula 4 — Descriptografando os arquivos
 
-### Cuidados de segurança
+Depois de realizar a criptografia, foi desenvolvido um segundo script, chamado `descriptografar.py`, dentro da pasta principal `Malware`.
 
-- Executar os testes somente em ambiente controlado.
-- Utilizar arquivos fictícios ou cópias de arquivos.
-- Preservar a chave criptográfica.
-- Não executar o script em diretórios que contenham documentos pessoais ou importantes.
+O objetivo desta etapa é utilizar a chave criptográfica gerada anteriormente para reverter a criptografia e restaurar os arquivos ao seu conteúdo original.
+
+### Código desenvolvido na aula
+
+```python
+from cryptography.fernet import Fernet
+import os
+
+def carregar_chave():
+    return open("chave.key", "rb").read()
+
+def descriptografar_arquivo(arquivo, chave):
+    f = Fernet(chave)
+    with open(arquivo, "rb") as file:
+        dados = file.read()
+        dados_descriptografados = f.decrypt(dados)
+
+    with open(arquivo, "wb") as file:
+        file.write(dados_descriptografados)
+
+def encontrar_arquivos(diretorio):
+    lista = []
+    for raiz, _, arquivos in os.walk(diretorio):
+        for nome in arquivos:
+            caminho = os.path.join(raiz, nome)
+            if nome != "ransomware.py" and not nome.endswith(".key"):
+                lista.append(caminho)
+    return lista
+
+def main():
+    chave = carregar_chave()
+    arquivos = encontrar_arquivos("test_files")
+
+    for arquivo in arquivos:
+        descriptografar_arquivo(arquivo, chave)
+
+    print("Arquivos restaurados com sucesso")
+
+if __name__ == "__main__":
+    main()
+```
+
+### Entendendo as funções
+
+| Função | Finalidade |
+|---|---|
+| `carregar_chave()` | Abre e carrega a chave armazenada em `chave.key`. |
+| `descriptografar_arquivo()` | Utiliza Fernet para descriptografar o conteúdo de um arquivo. |
+| `encontrar_arquivos()` | Percorre o diretório `test_files` e localiza os arquivos que serão restaurados. |
+| `main()` | Carrega a chave, percorre os arquivos encontrados e executa a descriptografia. |
+
+### Executando a descriptografia
+
+Para iniciar o processo de recuperação, foi utilizado o seguinte comando no terminal do Windows 11:
+
+```powershell
+python .\descriptografar.py
+```
+
+### Funcionamento da recuperação
+
+O script executa as seguintes operações:
+
+1. Carrega a chave criptográfica armazenada em `chave.key`.
+2. Localiza os arquivos dentro de `test_files`.
+3. Lê o conteúdo criptografado de cada arquivo.
+4. Aplica a chave Fernet para descriptografar os dados.
+5. Grava novamente o conteúdo original nos arquivos.
+
+Se a chave utilizada for a mesma da criptografia e os arquivos estiverem íntegros, os dados poderão ser recuperados.
+
+### Resultado esperado
+
+Após a descriptografia, os arquivos `senhas.txt` e `dados_confidenciais.txt` voltam a apresentar o conteúdo original utilizado antes da criptografia.
+
+O terminal também apresenta a mensagem:
+
+```text
+Arquivos restaurados com sucesso
+```
+
+### Cuidados importantes
+
+- A chave `chave.key` deve ser preservada durante todo o processo.
+- A descriptografia deve utilizar a mesma chave gerada na etapa de criptografia.
+- Não execute novamente o script de criptografia antes de preservar os arquivos e a chave da execução anterior.
+- Os testes devem ser realizados somente com arquivos fictícios ou cópias.
 
 ---
 
@@ -239,11 +300,3 @@ Este projeto tem como finalidade consolidar os conhecimentos adquiridos durante 
 
 As atividades serão documentadas progressivamente, incluindo códigos, explicações, resultados e capturas de tela dos experimentos.
 
----
-
-## Referências
-
-- [DIO — Digital Innovation One](https://www.dio.me/)
-- [Python — Documentação oficial](https://docs.python.org/3/)
-- [Cryptography — Documentação oficial](https://cryptography.io/en/latest/)
-- [Fernet — Symmetric Encryption](https://cryptography.io/en/latest/fernet/)
